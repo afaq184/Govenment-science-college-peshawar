@@ -1,13 +1,12 @@
 import { ArrowRight, ExternalLink, Calendar, Award, Users, GraduationCap, Microscope } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { INTRO_VIDEO_URL } from '../media';
 import { SITE } from '../site';
 
 /** Campus banner — file lives in `public/hero-campus.png` (Vite serves from site root). */
 const heroImage = `${import.meta.env.BASE_URL}hero-campus.png`;
 const principalImage = `${import.meta.env.BASE_URL}principal.png`;
-/** Add `public/video.mp4` — college introduction (served from site root). */
-const introVideoSrc = `${import.meta.env.BASE_URL}video.mp4`;
 
 export default function Home() {
   return (
@@ -155,15 +154,16 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 relative group overflow-hidden rounded-2xl shadow-lg bg-black aspect-video min-h-[260px] max-h-[min(70vh,520px)]">
               <video
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                src={introVideoSrc}
+                className="absolute inset-0 z-0 h-full w-full object-cover"
                 controls
                 playsInline
                 preload="metadata"
                 poster={heroImage}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none" />
-              <div className="absolute bottom-0 left-0 p-8 sm:p-10 transform transition-transform duration-500 group-hover:-translate-y-1 pointer-events-none max-w-xl">
+              >
+                <source src={INTRO_VIDEO_URL} type="video/mp4" />
+              </video>
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-2/5 bg-gradient-to-b from-black/60 to-transparent" />
+              <div className="pointer-events-none absolute bottom-14 left-0 z-10 max-w-xl p-8 sm:p-10">
                 <span className="bg-academy-gold text-white text-xs font-bold px-3 py-1 rounded-full mb-4 inline-block">
                   College introduction
                 </span>
